@@ -1,4 +1,88 @@
 ----------------
+bees 0.8.3 (btrailor/aleph develop)
+
+Build and toolchain
+- BUILD.md is now the canonical, verified build instructions. Both the AVR32
+  and Blackfin toolchains ship in the single `aleph-builder` Docker image,
+  so no local toolchain install is required. The image is linux/amd64, so
+  `--platform=linux/amd64` is required.
+- builds are reproducible from a fresh clone: `git submodule update --init`
+  followed by the documented build yields a byte-identical hex.
+
+libavr32
+- libavr32 now tracks UPSTREAM monome/libavr32 main (5eca040). The
+  btrailor/aleph fork of libavr32 is archived and no longer used.
+- CDC (USB serial) grid support works on hardware against upstream's code.
+  Classic FTDI grid support is retained.
+- CDC event names are aligned with upstream (kEventCdcConnect ->
+  kEventSerialConnect).
+
+fixes
+- fix: grid width must come from the detected grid, not from the scene.
+  Previously a scene could hardcode a width that did not match the attached
+  grid, producing wrong LED layouts.
+- fix: cascade operator state now initialises from the 0.8.x defaults
+  instead of zeros.
+- fix: dynamic network params overflow.
+- fix: op_random state is restored correctly after unpickle.
+- fix: hot-path print_dbg is now gated behind DEBUG_MONOME (default 0),
+  which removes per-event serial output from the normal path.
+
+scenes
+- all 0.7.1 scenes have been converted to the 0.8.x scene format.
+  NOTE: this is a scene format migration. 0.7.1 scenes are not
+  loadable by 0.8.x without conversion.
+
+docs
+- added GIT_STRATEGY.md describing the two-branch model and the path to
+  upstream convergence.
+- added docs/CDC-REGRESSION-CHECKLIST.md for verifying CDC behaviour.
+- added an FTDI preservation checklist (F1-F8) so FTDI support can be
+  checked without FTDI hardware to hand.
+- added tools/scene_converter.py for the 0.7.1 -> 0.8.x scene conversion.
+- README now points at BUILD.md and documents the submodule init step.
+
+----------------
+bees 0.8.2
+
+- (0.8.x development revision; never tagged or released. Superseded by
+  0.8.3, which is the first tagged 0.8.x build from this branch.)
+
+----------------
+bees 0.8.1
+
+- (0.8.x development revision; never tagged or released. Superseded by
+  0.8.3, which is the first tagged 0.8.x build from this branch.)
+
+----------------
+bees 0.8.0
+
+- new op: CKDIV
+- new op: LINLIN
+- new op: LIST4
+
+- add dummy outputs to all zero-output BEES ops, so that ops with no
+  outputs can still be used as patch points.
+- add a reset input to TIMER.
+- fix CV output (AD5686) by disabling DMA4 autobuffer.
+- fix: use non-normalising slews to save CPU.
+- fix: restore slew sync, relax sync threshold to ~102dB.
+- fix: "lines classic" slews on wet/dry slews.
+- fix: linear interpolation between Hz params, with better bounds checking
+  for the Hz scaler.
+- fix: print 256-per-semitone microtuning on the INS page.
+- fix: bug in LINLIN unpickling.
+- fix: DACS 3/4 mirror main stereo outs on fmsynth.
+- fix: restore op_random state correctly after unpickle.
+- fix: bring up same frequencies on boot.
+- improve freq_to_phase calculation.
+- remove half-baked modules from the install script.
+- remove the 1ms/2ms confusion in function names.
+
+lines 0.2.5
+- fix lines "stuck bugs" defensively.
+
+----------------
 bees 0.7.1
 
 - BIGNUM should now remember x/y location

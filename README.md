@@ -4,30 +4,24 @@ monome aleph firmware, built against common avr32 library
 
 [ http://www.monome.org/docs/aleph ]
 
-## � Local Build System
+## Building
 
-**New!** Complete local development build system:
+The canonical, verified build instructions live in **[BUILD.md](BUILD.md)**.
 
-- **⚡ Quick build:** `./build-bees.sh` - Simple one-command build
-- **🛠️ Development:** `./build-dev.sh --verbose` - Enhanced build with options
-- **🔍 Environment check:** `./check-build-env.sh` - Verify build setup
-- **📖 Full documentation:** [BUILD_SYSTEM_README.md](BUILD_SYSTEM_README.md)
+Both toolchains (AVR32 and Blackfin) are provided by the single
+`aleph-builder` Docker image. **No local toolchain install is required** —
+see [BUILD.md](BUILD.md) for the exact commands, including the
+`--platform=linux/amd64` requirement.
 
-**Features:**
+The legacy manual toolchain instructions (for macOS and Linux) are retained
+below under [development setup](#development-setup) for reference, but the
+Docker path is the supported one.
 
-- Docker-based AVR32 toolchain (no local setup required)
-- Local source file mounting for easy development
-- Complete ASF integration with all drivers
-- Builds all 76+ bees operators, pages, and scalers
-- Generates ready-to-flash `.hex` files in `build-output/`
+## SD Card Bundle Creation
 
-## �📦 SD Card Bundle Creation
-
-**Complete SD card bundling system for easy deployment:**
-
-- **📖 [SD Card Bundler Documentation](ALEPH_SDCARD_BUNDLER.md)** - Complete guide to creating SD card bundles
-- **⚡ Quick start:** `utils/sdcard-bundler/quick-bundle.sh`
-- **🎯 One command:** `./bundle-sdcard.sh 0.8.1` creates complete SD card image
+SD card bundles are assembled with the scripts in `utils/release/` and
+`utils/convert_scenes.sh`. See [BUILD.md](BUILD.md) for the scene-conversion
+step and the release layout.
 
 ## quick start
 
@@ -149,7 +143,16 @@ suitable for preliminary development of new audio modules.
 # development setup
 
 clone git repository:
-`git clone https://github.com/tehn/aleph.git`
+`git clone https://github.com/btrailor/aleph.git`
+
+then initialize the `libavr32` submodule (required — the build will fail
+without it):
+
+```
+git submodule update --init
+```
+
+See [BUILD.md](BUILD.md) for the full verified sequence.
 
 ## AVR32
 
