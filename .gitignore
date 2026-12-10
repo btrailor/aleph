@@ -63,6 +63,24 @@ utils/beekeep/beekeep 2.app/
 utils/beekeep/beekeep-m1 2.app/
 utils/beekeep-canvas-dev/archive/old-builds/Beekeep 2.app/
 
+# IDE droppings
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+
+# Build outputs and temporary files
+build/
+dist/
+out/
+*.a
+*.so
+*.dll
+*.exe
+*.tmp
+
 # Preserve known-good firmware baselines under artifacts/ (these ARE tracked)
 !artifacts/
 !artifacts/**
